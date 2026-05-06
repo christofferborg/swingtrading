@@ -1,0 +1,27 @@
+generator client {
+     provider = "prisma-client-js"
+   }
+
+   datasource db {
+     provider = "sqlite"
+     url      = "file:./dev.db"
+   }
+
+  model Trade {
+  id              Int      @id @default(autoincrement())
+  date            DateTime @default(now())
+  ticker          String
+  currency        String   @default("SEK") // "SEK" eller "USD"
+  entryPrice      Float
+  stopLoss        Float
+  targetPrice     Float
+  quantity        Int
+  buyCommission   Float    @default(0)
+  
+  // Sälj-detaljer (fylls i när affären stängs)
+  exitPrice       Float?
+  sellCommission  Float?
+  exitDate        DateTime?
+  status          String   @default("OPEN") // "OPEN" eller "CLOSED"
+  resultSek       Float?
+}
